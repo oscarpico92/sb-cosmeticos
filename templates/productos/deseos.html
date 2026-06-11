@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis Deseos - SB Cosméticos{% endblock %}
+{% block contenido %}
+<div class="banner">❤️ Mi Lista de Deseos</div>
+<div class="contenedor">
+    {% if deseos %}
+    <div class="productos-grid">
+        {% for deseo in deseos %}
+            <div class="producto-card">
+                {% if deseo.producto.imagen %}
+                    <img src="{{ deseo.producto.imagen.url }}" alt="{{ deseo.producto.nombre }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x250/ffe4ec/e91e63?text=SB" alt="{{ deseo.producto.nombre }}">
+                {% endif %}
+                <div class="producto-info">
+                    <h3>{{ deseo.producto.nombre }}</h3>
+                    <div class="precio">Gs. {{ deseo.producto.precio_guaranies }}</div>
+                    <a href="{% url 'agregar_al_carrito' deseo.producto.id %}" style="text-decoration:none;">
+                        <button class="btn-comprar">🛒 Agregar al Carrito</button>
+                    </a>
+                    <a href="{% url 'toggle_deseo' deseo.producto.id %}" style="text-decoration:none;">
+                        <button class="btn-comprar" style="background: #e74c3c; margin-top: 5px;">💔 Quitar</button>
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% else %}
+        <p style="text-align: center; padding: 50px;">No tenés productos en tu lista de deseos.</p>
+    {% endif %}
+</div>
+{% endblock %}

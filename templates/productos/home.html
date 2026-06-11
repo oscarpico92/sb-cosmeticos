@@ -1,0 +1,123 @@
+{% extends 'base.html' %}
+
+{% block titulo %}SB Cosméticos Paraguay - Natura & Avon{% endblock %}
+
+{% block contenido %}
+
+<!-- Banner principal -->
+<div class="banner" style="padding: 70px 20px; background: linear-gradient(135deg, var(--rosa-oscuro), var(--rosa));">
+    <h1 style="font-size: 36px; margin-bottom: 15px;">✨ SB Cosméticos ✨</h1>
+    <p style="font-size: 20px; margin-bottom: 25px;">Descubrí lo mejor de Natura y Avon</p>
+    <p style="font-size: 16px; opacity: 0.95; color: var(--dorado-claro);">🚚 Envíos a todo Paraguay · 📱 0994-506-060</p>
+</div>
+
+<div class="contenedor">
+
+    <!-- Productos Destacados PRIMERO -->
+    {% if productos_destacados %}
+    <h2 style="color: var(--rosa); text-align: center; margin: 40px 0 25px;">⭐ Productos Destacados</h2>
+    <div class="productos-grid">
+        {% for producto in productos_destacados %}
+            <div class="producto-card">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x250/ffe4ec/e91e63?text=SB+Cosmeticos" alt="{{ producto.nombre }}">
+                {% endif %}
+                <div class="producto-info">
+                    <span class="categoria">{{ producto.categoria.nombre }}</span>
+                    <h3>{{ producto.nombre }}</h3>
+                    
+                    {% if es_revendedora %}
+                        <div style="font-size: 14px; color: #999; text-decoration: line-through;">Gs. {{ producto.precio_guaranies }}</div>
+                        <div class="precio">🌟 Gs. {{ producto.precio_revendedora }}</div>
+                        <div style="font-size: 11px; color: var(--dorado);">💰 R$ {{ producto.precio_reales }} · 20% OFF</div>
+                    {% else %}
+                        <div class="precio">Gs. {{ producto.precio_guaranies }}</div>
+                        <div style="font-size: 12px; color: #999;">R$ {{ producto.precio_reales }}</div>
+                    {% endif %}
+                    
+                    <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;">
+                        <button class="btn-comprar">🔍 Ver Detalle</button>
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'toggle_deseo' producto.id %}" style="text-decoration:none;">
+                            <button class="btn-comprar" style="background: #ff6b81; margin-top: 5px; font-size: 14px;">❤️ Deseo</button>
+                        </a>
+                        <a href="{% url 'agregar_al_carrito' producto.id %}" style="text-decoration:none;">
+                            <button class="btn-comprar" style="background: var(--dorado); margin-top: 5px;">🛒 Agregar</button>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    <div style="text-align: center; margin-top: 25px;">
+        <a href="{% url 'catalogo' %}" class="btn-comprar" style="display: inline-block; width: auto; padding: 15px 50px; font-size: 18px;">🛍️ Ver Todos los Productos</a>
+    </div>
+    {% endif %}
+
+    <!-- Novedades -->
+    {% if productos_nuevos %}
+    <h2 style="color: var(--rosa); text-align: center; margin: 50px 0 25px;">🆕 Novedades</h2>
+    <div class="productos-grid">
+        {% for producto in productos_nuevos %}
+            <div class="producto-card">
+                {% if producto.imagen %}
+                    <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}">
+                {% else %}
+                    <img src="https://via.placeholder.com/300x250/ffe4ec/e91e63?text=SB+Cosmeticos" alt="{{ producto.nombre }}">
+                {% endif %}
+                <div class="producto-info">
+                    <span class="categoria">{{ producto.categoria.nombre }}</span>
+                    <h3>{{ producto.nombre }}</h3>
+                    
+                    {% if es_revendedora %}
+                        <div class="precio">🌟 Gs. {{ producto.precio_revendedora }}</div>
+                    {% else %}
+                        <div class="precio">Gs. {{ producto.precio_guaranies }}</div>
+                    {% endif %}
+                    
+                    <a href="{% url 'detalle_producto' producto.id %}" style="text-decoration:none;">
+                        <button class="btn-comprar">🔍 Ver Detalle</button>
+                    </a>
+                    
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'toggle_deseo' producto.id %}" style="text-decoration:none;">
+                            <button class="btn-comprar" style="background: #ff6b81; margin-top: 5px; font-size: 14px;">❤️ Deseo</button>
+                        </a>
+                        <a href="{% url 'agregar_al_carrito' producto.id %}" style="text-decoration:none;">
+                            <button class="btn-comprar" style="background: var(--dorado); margin-top: 5px;">🛒 Agregar</button>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Beneficios DESPUÉS de los productos -->
+    <div class="panel-grid" style="margin-top: 60px;">
+        <div class="panel-card" style="border-left: 5px solid var(--rosa);">
+            <p style="font-size: 40px;">🌟</p>
+            <h3>¿Querés ser Revendedora?</h3>
+            <p style="color: var(--gris); margin: 10px 0;">Obtené 20% de descuento en todos tus pedidos y ganá dinero con cada venta.</p>
+            <a href="{% url 'registro' %}" class="btn-comprar" style="background: var(--rosa);">✨ Registrarme como Revendedora</a>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid var(--dorado);">
+            <p style="font-size: 40px;">🚚</p>
+            <h3>Envíos a Todo Paraguay</h3>
+            <p style="color: var(--gris); margin: 10px 0;">Recibí tu pedido donde estés. Asunción, CDE, Encarnación y todo el país.</p>
+            <a href="{% url 'catalogo' %}" class="btn-comprar" style="background: var(--dorado);">🛍️ Ver Productos</a>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #27ae60;">
+            <p style="font-size: 40px;">💳</p>
+            <h3>Múltiples Formas de Pago</h3>
+            <p style="color: var(--gris); margin: 10px 0;">Transferencia bancaria, Tigo Money, Efectivo contra entrega. ¡Vos elegís!</p>
+            <a href="{% url 'catalogo' %}" class="btn-comprar" style="background: #27ae60;">💳 Comprar Ahora</a>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

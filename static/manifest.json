@@ -1,0 +1,23 @@
+{
+    "name": "SB Cosméticos",
+    "short_name": "SB Cosméticos",
+    "description": "Tienda de Natura y Avon - Paraguay",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#fff5f7",
+    "theme_color": "#e91e63",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "/static/img/logo.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/static/img/logo.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ],
+    "lang": "es-PY"
+}

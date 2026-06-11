@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titulo %}SB Cosméticos Paraguay{% endblock %}</title>
+    
+    <!-- PWA - App Móvil SB Cosméticos -->
+    <link rel="manifest" href="/static/manifest.json">
+    <meta name="theme-color" content="#e91e63">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="SB Cosméticos">
+    <link rel="apple-touch-icon" href="/static/img/logo.png">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #fff5f7; }
+        
+        :root {
+            --rosa: #e91e63;
+            --rosa-oscuro: #c2185b;
+            --dorado: #d4a017;
+            --dorado-claro: #f4e4bc;
+            --blanco: #ffffff;
+            --gris: #666666;
+        }
+        
+        header {
+            background: var(--blanco);
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 15px rgba(233, 30, 99, 0.1);
+            border-bottom: 3px solid var(--dorado);
+        }
+        nav a {
+            margin-left: 25px;
+            text-decoration: none;
+            color: var(--gris);
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s;
+        }
+        nav a:hover { color: var(--rosa); }
+        
+        .banner {
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+            color: var(--blanco);
+            text-align: center;
+            padding: 50px 20px;
+            font-size: 28px;
+            font-weight: bold;
+            border-bottom: 4px solid var(--dorado);
+        }
+        .banner span { 
+            font-size: 16px; 
+            font-weight: normal; 
+            opacity: 0.95;
+            color: var(--dorado-claro);
+        }
+        
+        .contenedor { max-width: 1200px; margin: 30px auto; padding: 0 20px; }
+        
+        .categorias { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 30px; }
+        .cat-btn {
+            padding: 12px 25px;
+            border: 2px solid var(--rosa);
+            background: var(--blanco);
+            color: var(--rosa);
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .cat-btn:hover, .cat-btn.activo { 
+            background: var(--rosa); 
+            color: var(--blanco);
+        }
+        
+        .productos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 25px;
+        }
+        .producto-card {
+            background: var(--blanco);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #fce4ec;
+        }
+        .producto-card:hover { 
+            transform: translateY(-8px); 
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.15);
+            border-color: var(--dorado);
+        }
+        .producto-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            background: #fce4ec;
+        }
+        .producto-info { padding: 18px; }
+        .producto-info h3 { font-size: 16px; color: #333; margin-bottom: 5px; font-weight: 600; }
+        .producto-info .categoria { font-size: 12px; color: var(--rosa); font-weight: 500; }
+        .producto-info .precio { font-size: 24px; color: var(--rosa); font-weight: bold; margin-top: 10px; }
+        
+        .btn-comprar {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+            color: var(--blanco);
+            border: none;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s;
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-comprar:hover { 
+            background: linear-gradient(135deg, var(--dorado), #b8860b);
+            transform: scale(1.02);
+        }
+        
+        .panel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        .panel-card {
+            background: var(--blanco);
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+            border: 1px solid #fce4ec;
+            transition: transform 0.3s;
+        }
+        .panel-card:hover { transform: translateY(-5px); }
+        .panel-card h3 { color: var(--gris); margin-bottom: 15px; }
+        .panel-card .numero { font-size: 36px; color: var(--rosa); font-weight: bold; }
+        
+        .mensaje {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-weight: 500;
+        }
+        .mensaje-exito { background: #e8f5e9; color: #2e7d32; border: 1px solid #c8e6c9; }
+        .mensaje-error { background: #fce4ec; color: #c62828; border: 1px solid #f8bbd0; }
+        
+        footer {
+            text-align: center;
+            padding: 35px;
+            color: var(--gris);
+            margin-top: 60px;
+            border-top: 3px solid var(--dorado);
+            background: var(--blanco);
+        }
+        footer p { margin: 5px 0; }
+        
+        /* Responsive para móviles */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 5px;
+            }
+            nav a {
+                margin-left: 10px;
+                font-size: 13px;
+            }
+            .banner {
+                font-size: 22px;
+                padding: 30px 15px;
+            }
+            .productos-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 15px;
+            }
+            .producto-card img {
+                height: 180px;
+            }
+            .producto-info h3 {
+                font-size: 14px;
+            }
+            .producto-info .precio {
+                font-size: 18px;
+            }
+            .btn-comprar {
+                font-size: 14px;
+                padding: 12px;
+            }
+            .panel-grid {
+                grid-template-columns: 1fr;
+            }
+            .contenedor {
+                padding: 0 10px;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 8px !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{% url 'home' %}" style="text-decoration: none;">
+            {% load static %}
+        <img src="{% static 'img/logo.png' %}" alt="SB Cosméticos" style="height: 100px; border-radius: 12px; border: 3px solid var(--dorado); box-shadow: 0 3px 15px rgba(233, 30, 99, 0.2);">    
+        <nav>
+            <a href="{% url 'home' %}">🏠 Inicio</a>
+            <a href="{% url 'catalogo' %}">🛍️ Catálogo</a>
+            {% if user.is_authenticated %}
+                {% if user.is_staff %}
+                    <a href="{% url 'panel_admin' %}">⚙️ Admin</a>
+                {% endif %}
+                {% if user.es_revendedora %}
+                    <a href="{% url 'panel_revendedora' %}">🌟 Mi Panel</a>
+                {% endif %}
+                <a href="{% url 'perfil' %}">👤 Perfil</a>
+                <a href="{% url 'ver_carrito' %}">🛒 Carrito</a>
+                <a href="{% url 'mis_pedidos' %}">📋 Pedidos</a>
+                <a href="{% url 'logout' %}">🚪 Salir</a>
+            {% else %}
+                <a href="{% url 'login' %}">🔐 Ingresar</a>
+                <a href="{% url 'registro' %}">✨ Registrarse</a>
+            {% endif %}
+        </nav>
+    </header>
+    
+    {% if messages %}
+        <div class="contenedor">
+            {% for message in messages %}
+                <div class="mensaje {% if message.tags == 'success' %}mensaje-exito{% else %}mensaje-error{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    
+    {% block contenido %}{% endblock %}
+    
+    <footer>
+        <p style="font-size: 20px; color: var(--rosa); font-weight: bold;">✨ SB Cosméticos ✨</p>
+        <p>Natura & Avon - Paraguay</p>
+        <p>📞 Contacto: 0994-506-060</p>
+    </footer>
+    
+    <!-- Registrar Service Worker para PWA -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function() {
+                navigator.serviceWorker.register('/static/sw.js')
+                    .then(function(registration) {
+                        console.log('Service Worker registrado:', registration.scope);
+                    })
+                    .catch(function(error) {
+                        console.log('Service Worker falló:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

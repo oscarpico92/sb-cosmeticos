@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+
+{% block titulo %}{{ producto.nombre }} - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="contenedor" style="display: flex; gap: 40px; margin-top: 40px; flex-wrap: wrap;">
+    
+    <!-- Imagen del producto -->
+    <div style="flex: 1; min-width: 300px;">
+        {% if producto.imagen %}
+            <img src="{{ producto.imagen.url }}" alt="{{ producto.nombre }}" style="width: 100%; border-radius: 15px;">
+        {% else %}
+            <img src="https://via.placeholder.com/500x500/ffe4ec/e91e63?text=SB+Cosmeticos" alt="{{ producto.nombre }}" style="width: 100%; border-radius: 15px;">
+        {% endif %}
+    </div>
+    
+    <!-- Info del producto -->
+    <div style="flex: 1; min-width: 300px;">
+        <span style="color: var(--rosa); font-weight: 500;">
+            {{ producto.categoria.nombre }}
+            {% if producto.subcategoria %} › {{ producto.subcategoria.nombre }}{% endif %}
+        </span>
+        <h1 style="font-size: 28px; margin: 10px 0; color: #333;">{{ producto.nombre }}</h1>
+        <p style="color: #666; margin: 15px 0; line-height: 1.6;">{{ producto.descripcion }}</p>
+        
+        <!-- Precios -->
+        {% if es_revendedora %}
+            <div style="background: #fff5f7; padding: 20px; border-radius: 15px; margin: 20px 0; border: 2px solid var(--rosa);">
+                <p style="color: var(--gris);">🌟 Precio Revendedora (20% OFF)</p>
+                <div style="font-size: 36px; color: var(--rosa); font-weight: bold;">
+                    Gs. {{ producto.precio_revendedora }}
+                </div>
+                <p style="color: #999; text-decoration: line-through; margin-top: 5px;">
+                    Precio normal: Gs. {{ producto.precio_guaranies }}
+                </p>
+                <p style="color: var(--dorado); font-size: 14px; margin-top: 5px;">
+                    💰 R$ {{ producto.precio_reales }}
+                </p>
+            </div>
+        {% else %}
+            <div style="font-size: 36px; color: var(--rosa); font-weight: bold; margin: 20px 0;">
+                Gs. {{ producto.precio_guaranies }}
+            </div>
+            <p style="color: #999; font-size: 16px;">💰 R$ {{ producto.precio_reales }}</p>
+        {% endif %}
+        
+        <p style="color: #27ae60; margin: 15px 0;">✅ Stock disponible: {{ producto.stock }} unidades</p>
+        
+        <!-- Botones de acción -->
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            {% if user.is_authenticated %}
+                <a href="{% url 'agregar_al_carrito' producto.id %}" style="flex: 1; text-decoration: none;">
+                    <button class="btn-comprar" style="width: 100%; padding: 15px 30px; font-size: 18px;">
+                        🛒 Agregar al Carrito
+                    </button>
+                </a>
+                <a href="{% url 'toggle_deseo' producto.id %}" style="text-decoration: none;">
+                    <button class="btn-comprar" style="width: auto; padding: 15px 20px; font-size: 20px; background: #ff6b81;">
+                        ❤️
+                    </button>
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" style="flex: 1; text-decoration: none;">
+                    <button class="btn-comprar" style="width: 100%; padding: 15px 30px; font-size: 18px; background: #999;">
+                        🔐 Iniciá sesión para comprar
+                    </button>
+                </a>
+            {% endif %}
+        </div>
+        
+        <!-- Valoraciones -->
+        <div style="margin-top: 30px; padding: 20px; background: #fff5f7; border-radius: 15px;">
+            <h4 style="color: var(--rosa); margin-bottom: 10px;">⭐ Valoraciones de clientes</h4>
+            
+            {% if producto.valoraciones.count > 0 %}
+                <p style="color: var(--gris); margin-bottom: 10px;">
+                    ⭐ {{ producto.valoraciones.count }} valoración(es)
+                </p>
+            {% else %}
+                <p style="color: var(--gris); margin-bottom: 10px;">Sé el primero en valorar este producto</p>
+            {% endif %}
+            
+            {% if user.is_authenticated %}
+            <form method="POST" action="{% url 'valorar_producto' producto.id %}" style="margin-top: 10px;">
+                {% csrf_token %}
+                <select name="estrellas" style="padding: 8px; border-radius: 8px; border: 2px solid #fce4ec;">
+                    <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                    <option value="4">⭐⭐⭐⭐ Muy bueno</option>
+                    <option value="3">⭐⭐⭐ Bueno</option>
+                    <option value="2">⭐⭐ Regular</option>
+                    <option value="1">⭐ Malo</option>
+                </select>
+                <textarea name="comentario" placeholder="Dejanos tu comentario..." style="width: 100%; padding: 10px; margin-top: 10px; border-radius: 8px; border: 2px solid #fce4ec; height: 60px;"></textarea>
+                <button type="submit" class="btn-comprar" style="margin-top: 10px; width: auto; padding: 10px 25px; font-size: 14px;">
+                    ⭐ Enviar Valoración
+                </button>
+            </form>
+            {% endif %}
+            
+            <!-- Lista de valoraciones -->
+            {% for val in producto.valoraciones.all %}
+                <div style="margin-top: 10px; padding: 10px; background: white; border-radius: 10px;">
+                    <strong style="color: var(--rosa);">{{ val.usuario.username }}</strong>
+                    <span style="color: var(--dorado); margin-left: 5px;">
+                        {% if val.estrellas == 5 %}⭐⭐⭐⭐⭐
+                        {% elif val.estrellas == 4 %}⭐⭐⭐⭐
+                        {% elif val.estrellas == 3 %}⭐⭐⭐
+                        {% elif val.estrellas == 2 %}⭐⭐
+                        {% else %}⭐
+                        {% endif %}
+                    </span>
+                    <small style="color: #999; margin-left: 10px;">{{ val.fecha|date:"d/m/Y" }}</small>
+                    {% if val.comentario %}
+                        <p style="color: var(--gris); margin-top: 5px;">{{ val.comentario }}</p>
+                    {% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

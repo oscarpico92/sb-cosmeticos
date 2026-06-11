@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block titulo %}Mis Pedidos - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    📋 Mis Pedidos
+    <br><span>Historial de tus compras</span>
+</div>
+
+<div class="contenedor">
+    {% if pedidos %}
+        {% for pedido in pedidos %}
+            <div style="background: var(--blanco); border-radius: 15px; padding: 25px; margin-bottom: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+                    <div>
+                        <h3 style="color: var(--rosa);">Pedido #{{ pedido.id }}</h3>
+                        <p style="color: var(--gris);">{{ pedido.fecha|date:"d/m/Y H:i" }}</p>
+                    </div>
+                    <div>
+                        <span style="font-size: 14px; padding: 8px 15px; border-radius: 20px; 
+                            {% if pedido.estado == 'pendiente' %}background: #fff3cd; color: #856404;
+                            {% elif pedido.estado == 'pagado' %}background: #d4edda; color: #155724;
+                            {% elif pedido.estado == 'preparando' %}background: #cce5ff; color: #004085;
+                            {% elif pedido.estado == 'entregado' %}background: #d4edda; color: #155724;
+                            {% elif pedido.estado == 'cancelado' %}background: #f8d7da; color: #721c24;
+                            {% endif %}">
+                            {{ pedido.get_estado_display }}
+                        </span>
+                    </div>
+                    <div style="font-size: 24px; font-weight: bold; color: var(--rosa);">
+                        Gs. {{ pedido.total }}
+                    </div>
+                </div>
+                <div style="margin-top: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <p style="color: var(--gris);"><strong>📍 Ciudad:</strong> {{ pedido.ciudad }}</p>
+                    <p style="color: var(--gris);"><strong>💳 Pago:</strong> {{ pedido.get_metodo_pago_display }}</p>
+                    <p style="color: var(--gris);"><strong>📍 Dirección:</strong> {{ pedido.direccion_entrega }}</p>
+                    <p style="color: var(--gris);"><strong>📞 Tel:</strong> {{ pedido.telefono_contacto }}</p>
+                    {% if pedido.numero_referencia %}
+                        <p style="color: var(--gris);"><strong>🔢 Ref:</strong> {{ pedido.numero_referencia }}</p>
+                    {% endif %}
+                </div>
+                <div style="margin-top: 15px; text-align: right;">
+                    <a href="{% url 'descargar_recibo' pedido.id %}" class="btn-comprar" style="display: inline-block; width: auto; padding: 10px 25px; font-size: 14px; background: var(--dorado);">
+                        🧾 Descargar Recibo PDF
+                    </a>
+                </div>
+            </div>
+        {% endfor %}
+    {% else %}
+        <div style="text-align: center; padding: 60px;">
+            <p style="font-size: 60px;">📋</p>
+            <h2 style="color: var(--gris);">No tenés pedidos todavía</h2>
+            <a href="{% url 'catalogo' %}" class="btn-comprar" style="display: inline-block; width: auto; padding: 15px 50px; margin-top: 20px;">
+                Ir a Comprar
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

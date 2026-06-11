@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block titulo %}Mi Perfil - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    👤 Mi Perfil
+    <br><span>Gestioná tus datos personales</span>
+</div>
+
+<div class="contenedor" style="max-width: 600px; margin-top: 40px;">
+    <form method="POST" style="background: var(--blanco); padding: 30px; border-radius: 15px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+        {% csrf_token %}
+        
+        <label style="display: block; margin: 15px 0 5px; color: var(--gris);">Usuario</label>
+        <input type="text" value="{{ user.username }}" disabled style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; background: #f5f5f5; font-size: 15px;">
+        
+        <label style="display: block; margin: 15px 0 5px; color: var(--gris);">Email</label>
+        <input type="email" name="email" value="{{ user.email }}" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+        
+        <label style="display: block; margin: 15px 0 5px; color: var(--gris);">Teléfono</label>
+        <input type="text" name="telefono" value="{{ user.telefono }}" placeholder="0994-506-060" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+        
+        <label style="display: block; margin: 15px 0 5px; color: var(--gris);">Dirección</label>
+        <input type="text" name="direccion" value="{{ user.direccion }}" placeholder="Av. España 1234, Asunción" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+        
+        <hr style="margin: 25px 0; border: 1px solid #fce4ec;">
+        
+        <h3 style="color: var(--rosa); margin-bottom: 15px;">🔒 Cambiar Contraseña</h3>
+        <p style="color: var(--gris); font-size: 14px; margin-bottom: 10px;">Dejá en blanco si no querés cambiar.</p>
+        
+        <label style="display: block; margin: 15px 0 5px; color: var(--gris);">Nueva contraseña</label>
+        <input type="password" name="nueva_password" placeholder="Mínimo 6 caracteres" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+        
+        <button type="submit" class="btn-comprar" style="margin-top: 25px;">💾 Guardar Cambios</button>
+    </form>
+</div>
+{% endblock %}

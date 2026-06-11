@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block titulo %}Mi Panel - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    🌟 Panel de Revendedora
+    <br><span>¡Bienvenida, {{ user.username }}!</span>
+</div>
+
+<div class="contenedor">
+    <p style="text-align: center; font-size: 20px; color: var(--gris); margin-bottom: 10px;">
+        Tu descuento: <strong style="color: var(--rosa);">20%</strong> en todos los productos
+    </p>
+    
+    <!-- Tarjetas de resumen -->
+    <div class="panel-grid">
+        <div class="panel-card" style="border-left: 5px solid var(--rosa);">
+            <h3>📊 Mis Pedidos</h3>
+            <p class="numero">{{ total_pedidos }}</p>
+            <p style="color: var(--gris);">pedidos totales</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #27ae60;">
+            <h3>✅ Completados</h3>
+            <p class="numero" style="color: #27ae60;">{{ pedidos_completados }}</p>
+            <p style="color: var(--gris);">pedidos entregados</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid var(--dorado);">
+            <h3>💰 Mis Ganancias</h3>
+            <p class="numero" style="color: var(--dorado);">Gs. {{ ganancias }}</p>
+            <p style="color: var(--gris);">ahorro total (20% OFF)</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #8e44ad;">
+            <h3>🛍️ Nueva Compra</h3>
+            <p style="margin: 15px 0; color: var(--gris);">¡Hacé tu pedido ahora!</p>
+            <a href="{% url 'catalogo' %}" class="btn-comprar">Ir a la Tienda</a>
+        </div>
+    </div>
+    
+    <!-- Últimos pedidos -->
+    {% if pedidos %}
+    <div style="margin-top: 40px;">
+        <h2 style="color: var(--rosa); margin-bottom: 20px;">📋 Mis Últimos Pedidos</h2>
+        {% for pedido in pedidos %}
+            <div style="background: var(--blanco); border-radius: 15px; padding: 20px; margin-bottom: 15px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                    <div>
+                        <strong style="color: var(--rosa);">Pedido #{{ pedido.id }}</strong>
+                        <span style="color: var(--gris); margin-left: 15px;">{{ pedido.fecha|date:"d/m/Y" }}</span>
+                    </div>
+                    <div>
+                        <span style="font-size: 14px; padding: 6px 12px; border-radius: 20px; 
+                            {% if pedido.estado == 'pendiente' %}background: #fff3cd; color: #856404;
+                            {% elif pedido.estado == 'pagado' %}background: #d4edda; color: #155724;
+                            {% elif pedido.estado == 'preparando' %}background: #cce5ff; color: #004085;
+                            {% elif pedido.estado == 'entregado' %}background: #d4edda; color: #155724;
+                            {% elif pedido.estado == 'cancelado' %}background: #f8d7da; color: #721c24;
+                            {% endif %}">
+                            {{ pedido.get_estado_display }}
+                        </span>
+                    </div>
+                    <div style="font-weight: bold; color: var(--rosa); font-size: 18px;">
+                        Gs. {{ pedido.total }}
+                    </div>
+                </div>
+                <div style="margin-top: 10px;">
+                    <span style="color: var(--gris);">💳 {{ pedido.get_metodo_pago_display }}</span>
+                    <span style="color: var(--gris); margin-left: 15px;">📍 {{ pedido.ciudad }}</span>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    
+    <!-- Botón de tienda -->
+    <div style="margin-top: 30px; text-align: center;">
+        <a href="{% url 'catalogo' %}" class="btn-comprar" style="display: inline-block; width: auto; padding: 15px 50px;">
+            🛒 Ver Productos con 20% OFF
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block titulo %}SB Cosméticos App{% endblock %}
+
+{% block contenido %}
+<div class="banner" style="padding: 20px;">
+    📱 SB Cosméticos
+    <br><span>Panel Rápido</span>
+</div>
+
+<div class="contenedor">
+    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 20px;">
+        <a href="{% url 'catalogo' %}" style="background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro)); color: white; padding: 20px; border-radius: 15px; text-align: center; text-decoration: none;">
+            <span style="font-size: 30px;">🛍️</span><br>
+            <strong>Tienda</strong>
+        </a>
+        <a href="/carrito/" style="background: linear-gradient(135deg, var(--dorado), #b8860b); color: white; padding: 20px; border-radius: 15px; text-align: center; text-decoration: none;">
+            <span style="font-size: 30px;">🛒</span><br>
+            <strong>Carrito</strong>
+        </a>
+        <a href="/mis-pedidos/" style="background: #27ae60; color: white; padding: 20px; border-radius: 15px; text-align: center; text-decoration: none;">
+            <span style="font-size: 30px;">📋</span><br>
+            <strong>Pedidos</strong>
+        </a>
+        <a href="/panel/" style="background: #8e44ad; color: white; padding: 20px; border-radius: 15px; text-align: center; text-decoration: none;">
+            <span style="font-size: 30px;">🌟</span><br>
+            <strong>Panel</strong>
+        </a>
+    </div>
+    
+    <div style="margin-top: 30px; background: white; border-radius: 15px; padding: 20px;">
+        <h3 style="color: var(--rosa);">🏦 Datos de Pago</h3>
+        <p style="margin: 10px 0;">📱 <strong>Tigo Money:</strong> 0994-506-060</p>
+        <p style="margin: 10px 0;">🏦 <strong>Transferencia:</strong> Consultar al pedir</p>
+    </div>
+    
+    <div style="margin-top: 20px; text-align: center;">
+        <button onclick="instalarApp()" class="btn-comprar" style="width: auto; display: inline-block; padding: 15px 30px;">
+            📲 Instalar App
+        </button>
+    </div>
+</div>
+
+<script>
+    let deferredPrompt;
+    
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+    });
+    
+    function instalarApp() {
+        if (deferredPrompt) {
+            deferredPrompt.prompt();
+            deferredPrompt.userChoice.then((choiceResult) => {
+                if (choiceResult.outcome === 'accepted') {
+                    console.log('Usuario instaló la app');
+                }
+                deferredPrompt = null;
+            });
+        } else {
+            alert('La app ya está instalada o no está disponible. Usá "Agregar a pantalla de inicio" en tu navegador.');
+        }
+    }
+</script>
+{% endblock %}

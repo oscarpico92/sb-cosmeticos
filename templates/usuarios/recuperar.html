@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block titulo %}Recuperar Contraseña - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="contenedor" style="max-width: 400px; margin-top: 60px;">
+    <h2 style="text-align: center; color: var(--rosa); margin-bottom: 20px;">🔑 Recuperar Contraseña</h2>
+    <form method="POST" style="background: var(--blanco); padding: 30px; border-radius: 15px;">
+        {% csrf_token %}
+        <p style="color: var(--gris); margin-bottom: 20px;">Ingresá tu email y te enviaremos un link para restablecer tu contraseña.</p>
+        <input type="email" name="email" placeholder="tu@email.com" required style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+        <button type="submit" class="btn-comprar" style="margin-top: 20px;">Enviar Link</button>
+        <p style="text-align: center; margin-top: 15px;"><a href="{% url 'login' %}">Volver al login</a></p>
+    </form>
+</div>
+{% endblock %}

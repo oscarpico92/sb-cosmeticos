@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block titulo %}Finalizar Pedido - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    📦 Finalizar Pedido
+    <br><span>Completá tus datos para confirmar</span>
+</div>
+
+<div class="contenedor">
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+        
+        <!-- Resumen del pedido -->
+        <div style="background: var(--blanco); border-radius: 15px; padding: 30px;">
+            <h2 style="color: var(--rosa); margin-bottom: 20px;">📋 Resumen del Pedido</h2>
+            {% for item in items %}
+                <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #fce4ec;">
+                    <span>{{ item.producto.nombre }} <strong>x{{ item.cantidad }}</strong></span>
+                    <span style="font-weight: bold;">Gs. {{ item.subtotal }}</span>
+                </div>
+            {% endfor %}
+            <div style="display: flex; justify-content: space-between; padding: 20px 0; font-size: 24px; font-weight: bold; color: var(--rosa);">
+                <span>TOTAL</span>
+                <span>Gs. {{ total }}</span>
+            </div>
+            {% if es_revendedora %}
+                <p style="color: var(--dorado); text-align: center; margin-top: 10px;">🌟 Precios con 20% de descuento</p>
+            {% endif %}
+        </div>
+        
+        <!-- Formulario -->
+        <div style="background: var(--blanco); border-radius: 15px; padding: 30px;">
+            <h2 style="color: var(--rosa); margin-bottom: 20px;">📝 Datos de Entrega y Pago</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris); font-weight: bold;">📍 Ciudad *</label>
+                <input type="text" name="ciudad" required placeholder="Ej: Asunción, CDE, Encarnación..." style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris); font-weight: bold;">📍 Dirección de entrega *</label>
+                <input type="text" name="direccion" required placeholder="Ej: Av. España 1234, Barrio Villa Morra" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris); font-weight: bold;">📞 Teléfono de contacto *</label>
+                <input type="text" name="telefono" required placeholder="Ej: 0994-506-060" value="{{ user.telefono }}" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris); font-weight: bold;">💳 Método de Pago *</label>
+                <select name="metodo_pago" required style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px; background: white;">
+                    <option value="transferencia">🏦 Transferencia Bancaria</option>
+                    <option value="tigo_money">📱 Tigo Money</option>
+                    <option value="efectivo">💵 Efectivo contra entrega</option>
+                    <option value="otro">💳 Otro</option>
+                </select>
+                
+                <div id="datos-pago" style="background: #fff5f7; padding: 20px; border-radius: 10px; margin-top: 15px;">
+                    <p style="color: var(--rosa); font-weight: bold; margin-bottom: 10px;">💰 Datos para el pago:</p>
+                    <p style="margin: 5px 0;"><strong>🏦 Banco:</strong> [Tu banco]</p>
+                    <p style="margin: 5px 0;"><strong>📋 Cuenta:</strong> [Tu número de cuenta]</p>
+                    <p style="margin: 5px 0;"><strong>👤 Titular:</strong> Daniel</p>
+                    <p style="margin: 5px 0;"><strong>📱 Tigo Money:</strong> 0994-506-060</p>
+                </div>
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris);">N° de Referencia o Comprobante</label>
+                <input type="text" name="referencia" placeholder="Ej: 12345678 o número de transacción" style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px;">
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris);">📸 Comprobante de pago (foto)</label>
+                <input type="file" name="comprobante" accept="image/*" style="width: 100%; padding: 10px; border: 2px solid #fce4ec; border-radius: 10px;">
+                
+                <label style="display: block; margin: 15px 0 5px; color: var(--gris);">📝 Nota adicional</label>
+                <textarea name="nota" placeholder="Alguna indicación especial para la entrega..." style="width: 100%; padding: 14px; border: 2px solid #fce4ec; border-radius: 10px; font-size: 15px; height: 70px;"></textarea>
+                
+                <button type="submit" class="btn-comprar" style="margin-top: 25px; font-size: 18px;">
+                    ✅ Confirmar Pedido - Gs. {{ total }}
+                </button>
+            </form>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}

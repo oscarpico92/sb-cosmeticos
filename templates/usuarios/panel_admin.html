@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+{% block titulo %}Panel Admin - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    ✨ Panel de Administración ✨
+    <br><span>SB Cosméticos - Gestión de tu negocio</span>
+</div>
+
+<div class="contenedor">
+    
+    <!-- Tarjetas de estadísticas -->
+    <div class="panel-grid">
+        <div class="panel-card" style="border-left: 5px solid var(--rosa);">
+            <h3>🌟 Revendedoras</h3>
+            <p class="numero">{{ total_revendedoras }}</p>
+            <p style="color: var(--gris);">activas</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid var(--dorado);">
+            <h3>👤 Clientes</h3>
+            <p class="numero">{{ total_clientes }}</p>
+            <p style="color: var(--gris);">registrados</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #27ae60;">
+            <h3>🛍️ Productos</h3>
+            <p class="numero" style="color: #27ae60;">{{ total_productos }}</p>
+            <p style="color: var(--gris);">en catálogo</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #e74c3c;">
+            <h3>📦 Pendientes</h3>
+            <p class="numero" style="color: #e74c3c;">{{ pedidos_pendientes }}</p>
+            <p style="color: var(--gris);">por procesar</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #8e44ad;">
+            <h3>📋 Total Pedidos</h3>
+            <p class="numero" style="color: #8e44ad;">{{ total_pedidos }}</p>
+            <p style="color: var(--gris);">histórico</p>
+        </div>
+        <div class="panel-card" style="border-left: 5px solid #2ecc71;">
+            <h3>💰 Ingresos del Mes</h3>
+            <p class="numero" style="color: #2ecc71; font-size: 28px;">Gs. {{ ingresos_mes }}</p>
+            <p style="color: var(--gris);">facturado</p>
+        </div>
+    </div>
+    
+    <!-- Acciones rápidas -->
+    <div style="margin: 40px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+        <a href="/admin/usuarios/usuario/add/" class="btn-comprar" style="background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro)); text-decoration: none; text-align: center;">
+            ➕ Nueva Revendedora
+        </a>
+        <a href="/admin/productos/producto/add/" class="btn-comprar" style="background: linear-gradient(135deg, var(--dorado), #b8860b); text-decoration: none; text-align: center;">
+            📦 Nuevo Producto
+        </a>
+        <a href="/admin/productos/categoria/add/" class="btn-comprar" style="background: #27ae60; text-decoration: none; text-align: center;">
+            📁 Nueva Categoría
+        </a>
+        <a href="{% url 'catalogo' %}" class="btn-comprar" style="background: #8e44ad; text-decoration: none; text-align: center;">
+            🛒 Ver Tienda
+        </a>
+    </div>
+    
+    <!-- GRÁFICOS -->
+    <h2 style="color: var(--rosa); margin: 40px 0 20px; text-align: center;">📊 Estadísticas de Ventas</h2>
+    
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 30px;">
+        {% if grafico_ventas %}
+            <div style="background: var(--blanco); border-radius: 15px; padding: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+                <img src="data:image/png;base64,{{ grafico_ventas }}" alt="Ventas Mensuales" style="width: 100%; border-radius: 10px;">
+            </div>
+        {% endif %}
+        
+        {% if grafico_productos %}
+            <div style="background: var(--blanco); border-radius: 15px; padding: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+                <img src="data:image/png;base64,{{ grafico_productos }}" alt="Productos Más Vendidos" style="width: 100%; border-radius: 10px;">
+            </div>
+        {% endif %}
+    </div>
+    
+    {% if grafico_estados %}
+        <div style="background: var(--blanco); border-radius: 15px; padding: 20px; box-shadow: 0 3px 15px rgba(0,0,0,0.06); margin-bottom: 30px; max-width: 500px; margin-left: auto; margin-right: auto;">
+            <img src="data:image/png;base64,{{ grafico_estados }}" alt="Estado de Pedidos" style="width: 100%; border-radius: 10px;">
+        </div>
+    {% endif %}
+    
+    <!-- Últimos Pedidos -->
+    <div style="background: var(--blanco); border-radius: 15px; padding: 30px; margin-bottom: 30px; box-shadow: 0 3px 15px rgba(0,0,0,0.06);">
+        <h2 style="color: var(--rosa); margin-bottom: 20px;">📋 Últimos Pedidos</h2>
+        {% if ultimos_pedidos %}
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #fff5f7;">
+                        <th style="padding: 12px; text-align: left;">Pedido</th>
+                        <th style="padding: 12px; text-align: left;">Cliente</th>
+                        <th style="padding: 12px; text-align: left;">Fecha</th>
+                        <th style="padding: 12px; text-align: left;">Total</th>
+                        <th style="padding: 12px; text-align: left;">Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pedido in ultimos_pedidos %}
+                        <tr style="border-bottom: 1px solid #fce4ec;">
+                            <td style="padding: 12px;">#{{ pedido.id }}</td>
+                            <td style="padding: 12px;">{{ pedido.usuario.username }}</td>
+                            <td style="padding: 12px;">{{ pedido.fecha|date:"d/m/Y H:i" }}</td>
+                            <td style="padding: 12px; font-weight: bold;">Gs. {{ pedido.total }}</td>
+                            <td style="padding: 12px;">{{ pedido.get_estado_display }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p style="color: var(--gris); text-align: center;">No hay pedidos todavía.</p>
+        {% endif %}
+    </div>
+    
+    <!-- Stock Bajo -->
+    {% if stock_bajo %}
+    <div style="background: #fff5f7; border-radius: 15px; padding: 30px; margin-bottom: 30px; border: 2px solid #e74c3c;">
+        <h2 style="color: #e74c3c; margin-bottom: 15px;">⚠️ Productos con Stock Bajo</h2>
+        <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            {% for prod in stock_bajo %}
+                <div style="background: white; padding: 15px; border-radius: 10px; min-width: 200px;">
+                    <strong>{{ prod.nombre }}</strong>
+                    <p style="color: #e74c3c; font-size: 20px;">Stock: {{ prod.stock }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+    
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block titulo %}Mi Carrito - SB Cosméticos{% endblock %}
+
+{% block contenido %}
+<div class="banner">
+    🛒 Mi Carrito de Compras
+    <br><span>Revisá tus productos antes de comprar</span>
+</div>
+
+<div class="contenedor">
+    {% if items %}
+        <div style="background: var(--blanco); border-radius: 15px; padding: 30px; margin-bottom: 30px;">
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="background: #fff5f7;">
+                        <th style="padding: 15px; text-align: left;">Producto</th>
+                        <th style="padding: 15px; text-align: center;">Precio Unit.</th>
+                        <th style="padding: 15px; text-align: center;">Cantidad</th>
+                        <th style="padding: 15px; text-align: center;">Subtotal</th>
+                        <th style="padding: 15px;"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr style="border-bottom: 1px solid #fce4ec;">
+                            <td style="padding: 15px;">
+                                <strong>{{ item.producto.nombre }}</strong>
+                                <br><span style="color: var(--gris); font-size: 14px;">{{ item.producto.categoria.nombre }}</span>
+                            </td>
+                            <td style="padding: 15px; text-align: center;">
+                                {% if es_revendedora %}
+                                    Gs. {{ item.producto.precio_revendedora }}
+                                {% else %}
+                                    Gs. {{ item.producto.precio_guaranies }}
+                                {% endif %}
+                            </td>
+                            <td style="padding: 15px; text-align: center;">
+                                <form method="POST" action="{% url 'actualizar_carrito' item.id %}" style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+                                    {% csrf_token %}
+                                    <input type="number" name="cantidad" value="{{ item.cantidad }}" min="1" max="{{ item.producto.stock }}" style="width: 60px; padding: 8px; border: 2px solid #fce4ec; border-radius: 8px; text-align: center;">
+                                    <button type="submit" style="background: var(--rosa); color: white; border: none; padding: 8px 12px; border-radius: 8px; cursor: pointer;">✓</button>
+                                </form>
+                            </td>
+                            <td style="padding: 15px; text-align: center; font-weight: bold; color: var(--rosa);">
+                                Gs. {{ item.subtotal }}
+                            </td>
+                            <td style="padding: 15px; text-align: center;">
+                                <a href="{% url 'eliminar_del_carrito' item.id %}" style="color: #e74c3c; text-decoration: none; font-size: 20px;" onclick="return confirm('¿Eliminar este producto?')">🗑️</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            
+            <div style="text-align: right; margin-top: 30px; font-size: 28px; font-weight: bold; color: var(--rosa);">
+                Total: Gs. {{ total }}
+            </div>
+            
+            <div style="display: flex; justify-content: space-between; margin-top: 30px;">
+                <a href="{% url 'catalogo' %}" class="btn-comprar" style="width: auto; padding: 15px 30px; background: var(--gris);">
+                    ← Seguir Comprando
+                </a>
+                <a href="{% url 'checkout' %}" class="btn-comprar" style="width: auto; padding: 15px 50px;">
+                    Finalizar Pedido →
+                </a>
+            </div>
+        </div>
+    {% else %}
+        <div style="text-align: center; padding: 60px;">
+            <p style="font-size: 60px;">🛒</p>
+            <h2 style="color: var(--gris); margin: 20px 0;">Tu carrito está vacío</h2>
+            <p style="color: var(--gris); margin-bottom: 30px;">¡Agregá productos y empezá a comprar!</p>
+            <a href="{% url 'catalogo' %}" class="btn-comprar" style="display: inline-block; width: auto; padding: 15px 50px;">
+                Ir a la Tienda
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

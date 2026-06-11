@@ -1,0 +1,102 @@
+:root {
+    --rosa: #e91e63;
+    --rosa-oscuro: #c2185b;
+    --dorado: #d4a017;
+    --dorado-claro: #f4e4bc;
+}
+
+/* Header del admin */
+#header {
+    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+    color: white;
+    border-bottom: 3px solid var(--dorado);
+}
+
+#header a:link, #header a:visited {
+    color: white;
+    font-weight: bold;
+}
+
+#branding h1 {
+    color: white;
+}
+
+#branding h1 a:link, #branding h1 a:visited {
+    color: white;
+}
+
+/* Título del sitio */
+#site-name a {
+    color: var(--dorado-claro) !important;
+}
+
+/* Barra de navegación */
+.module h2, .module caption, .inline-group h2 {
+    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+    color: white;
+}
+
+div.breadcrumbs {
+    background: var(--rosa-oscuro);
+    color: var(--dorado-claro);
+}
+
+div.breadcrumbs a {
+    color: var(--dorado-claro);
+}
+
+div.breadcrumbs a:hover {
+    color: white;
+}
+
+/* Botones */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.button:hover, input[type=submit]:hover, input[type=button]:hover {
+    background: linear-gradient(135deg, var(--dorado), #b8860b);
+}
+
+.button.default, input[type=submit].default {
+    background: var(--dorado);
+}
+
+.button.default:hover, input[type=submit].default:hover {
+    background: #b8860b;
+}
+
+/* Links */
+a:link, a:visited {
+    color: var(--rosa);
+}
+
+a:hover {
+    color: var(--rosa-oscuro);
+}
+
+/* Tablas */
+#changelist-filter h2 {
+    background: var(--rosa);
+}
+
+#changelist-filter a:hover {
+    color: var(--rosa-oscuro) !important;
+}
+
+/* Menú lateral */
+#nav-sidebar .current-model {
+    background: var(--rosa-oscuro);
+}
+
+/* Logo en admin */
+#header::before {
+    content: "✨ SB Cosméticos ✨";
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--dorado-claro);
+    margin-right: 30px;
+}
