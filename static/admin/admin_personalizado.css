@@ -1,102 +1,37 @@
-:root {
-    --rosa: #e91e63;
-    --rosa-oscuro: #c2185b;
-    --dorado: #d4a017;
-    --dorado-claro: #f4e4bc;
-}
-
-/* Header del admin */
+/* Solo estilos mínimos que no se pueden poner en el template */
 #header {
-    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
-    color: white;
-    border-bottom: 3px solid var(--dorado);
+    height: auto !important;
 }
 
-#header a:link, #header a:visited {
-    color: white;
-    font-weight: bold;
+#branding {
+    display: flex;
+    align-items: center;
 }
 
-#branding h1 {
-    color: white;
+.module {
+    border-radius: 15px !important;
 }
 
-#branding h1 a:link, #branding h1 a:visited {
-    color: white;
+.object-tools a.addlink {
+    background: linear-gradient(135deg, #27ae60, #2ecc71) !important;
+    border-radius: 25px !important;
+    padding: 10px 20px !important;
+    font-weight: 600 !important;
 }
 
-/* Título del sitio */
-#site-name a {
-    color: var(--dorado-claro) !important;
+.object-tools a.addlink:hover {
+    background: linear-gradient(135deg, #219a52, #27ae60) !important;
+    transform: translateY(-2px) !important;
 }
 
-/* Barra de navegación */
-.module h2, .module caption, .inline-group h2 {
-    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
-    color: white;
+.selector .selector-available h2,
+.selector .selector-chosen h2 {
+    background: #e91e63 !important;
+    color: white !important;
+    border-radius: 10px 10px 0 0 !important;
 }
 
-div.breadcrumbs {
-    background: var(--rosa-oscuro);
-    color: var(--dorado-claro);
-}
-
-div.breadcrumbs a {
-    color: var(--dorado-claro);
-}
-
-div.breadcrumbs a:hover {
-    color: white;
-}
-
-/* Botones */
-.button, input[type=submit], input[type=button], .submit-row input, a.button {
-    background: linear-gradient(135deg, var(--rosa), var(--rosa-oscuro));
-    color: white;
-    border: none;
-    border-radius: 5px;
-}
-
-.button:hover, input[type=submit]:hover, input[type=button]:hover {
-    background: linear-gradient(135deg, var(--dorado), #b8860b);
-}
-
-.button.default, input[type=submit].default {
-    background: var(--dorado);
-}
-
-.button.default:hover, input[type=submit].default:hover {
-    background: #b8860b;
-}
-
-/* Links */
-a:link, a:visited {
-    color: var(--rosa);
-}
-
-a:hover {
-    color: var(--rosa-oscuro);
-}
-
-/* Tablas */
-#changelist-filter h2 {
-    background: var(--rosa);
-}
-
-#changelist-filter a:hover {
-    color: var(--rosa-oscuro) !important;
-}
-
-/* Menú lateral */
-#nav-sidebar .current-model {
-    background: var(--rosa-oscuro);
-}
-
-/* Logo en admin */
-#header::before {
-    content: "✨ SB Cosméticos ✨";
-    font-size: 18px;
-    font-weight: bold;
-    color: var(--dorado-claro);
-    margin-right: 30px;
+.inline-group {
+    border-radius: 15px !important;
+    overflow: hidden !important;
 }
